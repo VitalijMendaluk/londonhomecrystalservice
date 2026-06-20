@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="London Home Crystal Service — professional cleaning in London. Deep cleaning, end of tenancy, carpet & window cleaning. Eco-friendly products, quality guarantee.">
+<meta property="og:title" content="London Home Crystal Service — Professional Cleaning">
+<meta property="og:description" content="Spotless clean without any effort on your part. Eco products, expert team, satisfaction guaranteed.">
+<meta property="og:type" content="website">
+<title>London Home Crystal Service — Cleaning London</title>
+<link rel="icon" href="favicon.png">
+<style>
+/* ═══ ROOT VARIABLES ═══ */
+:root {
+  --pink: #b8e4f9;
+  --pink-light: #e0f4fd;
+  --pink-mid: #7dc8ef;
+  --rose: #2AACE2;
+  --rose-dark: #1a8fbd;
+  --cream: #f5fbff;
+  --lavender: #e8f6fd;
+  --text: #1a2a35;
+  --text-soft: #5a7a8a;
+  --white: #ffffff;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(42,172,226,.10);
+  --shadow-lg: 0 12px 48px rgba(42,172,226,.18);
+  --tr: 0.35s ease;
+}
+
+/* ═══ RESET & BASE ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: none; font-family: inherit; }
+section { position: relative; }
+
+/* ═══ CUSTOM CURSOR — тільки десктоп ═══ */
+@media (hover: none), (pointer: coarse) {
+  #cursor, #cursor-ring { display: none !important; }
+  body { cursor: auto !important; }
+  button { cursor: pointer !important; }
+}
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--rose);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width .2s, height .2s, background .2s;
+  transform: translate(-50%, -50%);
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 2px solid var(--pink-mid);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width .2s, height .2s, border-color .2s;
+  transform: translate(-50%, -50%);
+}
+body.cursor-hover #cursor { width: 20px; height: 20px; }
+body.cursor-hover #cursor-ring { width: 52px; height: 52px; border-color: var(--rose); }
+
+/* ═══ PARTICLES ═══ */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pink-light), transparent 70%);
+  animation: floatParticle linear infinite;
+  opacity: 0;
+}
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+  10%  { opacity: .6; }
+  90%  { opacity: .4; }
+  100% { transform: translateY(-10vh) translateX(40px) scale(1.2); opacity: 0; }
+}
+
+/* ═══ NAVBAR ═══ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background .4s ease, box-shadow .4s ease;
+  gap: 20px;
+}
+nav.at-top {
+  background: transparent;
+  box-shadow: none;
+}
+nav:not(.at-top) {
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 24px rgba(26,42,53,.08);
+}
+nav.at-top .nav-logo,
+nav.at-top .nav-links a { color: #fff; }
+nav.at-top .nav-links a:hover { color: var(--pink-light); }
+nav:not(.at-top) .nav-links a { color: var(--text-soft); }
+nav:not(.at-top) .nav-links a:hover { color: var(--rose); }
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-logo-img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .9rem;
+  font-weight: 500;
+  transition: color var(--tr);
+  letter-spacing: .01em;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lang-switcher {
+  display: flex;
+  gap: 2px;
+  background: rgba(255,255,255,.15);
+  border-radius: 8px;
+  padding: 3px;
+  backdrop-filter: blur(8px);
+}
+nav:not(.at-top) .lang-switcher {
+  background: var(--lavender);
+}
+.lang-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.7);
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all .2s;
+  min-height: 28px;
+  letter-spacing: .04em;
+}
+nav:not(.at-top) .lang-btn { color: var(--text-soft); }
+.lang-btn.active {
+  background: var(--rose);
+  color: #fff !important;
+}
+.btn-book-nav {
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: .88rem;
+  font-weight: 600;
+  transition: background var(--tr), transform .2s, box-shadow .2s;
+  white-space: nowrap;
+  min-height: 40px;
+  box-shadow: 0 4px 16px rgba(42,172,226,.35);
+}
+.btn-book-nav:hover {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(42,172,226,.45);
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+  justify-content: center;
+}
+.burger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s, background .3s;
+}
+nav:not(.at-top) .burger span { background: var(--text); }
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 70px; left: 0; right: 0;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(20px);
+  padding: 20px 5% 30px;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 999;
+  box-shadow: 0 8px 32px rgba(26,42,53,.1);
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: transform .3s, opacity .3s;
+}
+.mobile-menu.open {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+.mobile-menu a {
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lavender);
+  transition: color var(--tr);
+}
+.mobile-menu a:hover { color: var(--rose); }
+.mobile-menu .btn-book-nav {
+  margin-top: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ═══ HERO ═══ */
+#hero {
+  position: relative;
+  min-height: calc(100vh + 70px);
+  margin-top: -70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 5%;
+  gap: 40px;
+}
+
+#hero-bg {
+  position: absolute;
+  inset: -6%;
+  background: url('hero.jpg') center/cover no-repeat;
+  opacity: .52;
+  z-index: 0;
+  animation: heroBreathe 9s ease-in-out infinite;
+  will-change: transform;
+}
+#hero-bg-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a6e9e 0%, #2AACE2 40%, #7dc8ef 70%, #e0f4fd 100%);
+  z-index: -1;
+}
+#hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(26,42,53,.72) 0%, rgba(26,42,53,.45) 45%, rgba(26,42,53,.08) 100%);
+  z-index: 1;
+}
+@keyframes heroBreathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+.hero-left, .hero-right {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0 60px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+
+.hero-left h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  margin-bottom: 20px;
+}
+.hero-left h1 em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.hero-utp {
+  color: rgba(255,255,255,.82);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all .25s;
+  box-shadow: 0 6px 24px rgba(42,172,226,.5);
+  min-height: 52px;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: var(--rose-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(42,172,226,.55);
+}
+.btn-outline {
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.5);
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all .25s;
+  min-height: 52px;
+  white-space: nowrap;
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,.22);
+  border-color: rgba(255,255,255,.8);
+  transform: translateY(-3px);
+}
+
+/* Hero bullets */
+.hero-bullets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.hero-bullet {
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255,255,255,.22);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform .3s, background .3s;
+  animation: bulletGlow 3.5s ease-in-out infinite;
+}
+.hero-bullet:nth-child(2) { animation-delay: .7s; }
+.hero-bullet:nth-child(3) { animation-delay: 1.4s; }
+.hero-bullet:nth-child(4) { animation-delay: 2.1s; }
+.hero-bullet:nth-child(5) { animation-delay: 2.8s; }
+
+@keyframes bulletGlow {
+  0%, 70%, 100% { border-color: rgba(255,255,255,.18); box-shadow: none; }
+  85%            { border-color: rgba(255,255,255,.75); box-shadow: 0 0 12px rgba(255,255,255,.22); }
+}
+.hero-bullet:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,.22);
+  border-color: rgba(255,255,255,.6) !important;
+}
+.hero-bullet:last-child {
+  grid-column: 1 / -1;
+}
+.bullet-icon { font-size: 1.4rem; flex-shrink: 0; }
+.bullet-text strong {
+  display: block;
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.bullet-text span {
+  color: rgba(255,255,255,.68);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══ SECTION SHARED ═══ */
+.section-tag {
+  display: inline-block;
+  background: var(--lavender);
+  color: var(--rose);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.section-title em {
+  font-style: normal;
+  color: var(--rose);
+}
+
+/* ═══ ABOUT ═══ */
+#about {
+  padding: 100px 5%;
+  background: var(--white);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-img-wrap {
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 480px;
+  position: relative;
+}
+.about-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.about-img-wrap:hover img { transform: scale(1.04); }
+.about-img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink) 50%, var(--pink-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  transition: transform .6s ease;
+}
+.about-img-wrap:hover .about-img-placeholder { transform: scale(1.04); }
+
+.about-content { display: flex; flex-direction: column; justify-content: center; }
+.about-text {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 32px;
+}
+.about-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.about-perk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.perk-check {
+  width: 28px; height: 28px;
+  background: var(--lavender);
+  color: var(--rose);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ═══ SERVICES ═══ */
+#services {
+  padding: 100px 5%;
+  background: var(--cream);
+}
+.services-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.service-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+  transition: transform .3s ease, border-color .3s, box-shadow .3s;
+  position: relative;
+  cursor: none;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--pink-mid);
+  box-shadow: 0 20px 50px rgba(42,172,226,.15);
+}
+.service-card:hover .service-img-wrap img,
+.service-card:hover .service-img-wrap .svc-placeholder { transform: scale(1.07); }
+
+.book-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: var(--rose);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity .3s;
+  z-index: 5;
+  pointer-events: none;
+}
+.service-card:hover .book-badge { opacity: 1; }
+
+.service-img-wrap {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  position: relative;
+  background: var(--lavender);
+}
+.service-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+  display: block;
+}
+.svc-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  transition: transform .4s ease;
+}
+
+.service-body { padding: 20px 22px 22px; }
+.svc-num {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--pink-mid);
+  letter-spacing: .1em;
+  margin-bottom: 6px;
+}
+.svc-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.svc-desc {
+  font-size: .85rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.svc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.svc-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.svc-arrow {
+  width: 34px; height: 34px;
+  background: var(--lavender);
+  color: var(--text-soft);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background var(--tr), color var(--tr);
+  flex-shrink: 0;
+}
+.service-card:hover .svc-arrow {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* Hit package */
+.service-card.hit {
+  background: linear-gradient(135deg, #1e7cb8 0%, #2AACE2 50%, #54c0ef 100%);
+  border-color: transparent;
+}
+.service-card.hit .svc-num,
+.service-card.hit .svc-name,
+.service-card.hit .svc-desc,
+.service-card.hit .svc-price { color: #fff; }
+.service-card.hit .svc-desc { color: rgba(255,255,255,.8); }
+.service-card.hit .svc-arrow {
+  background: rgba(255,255,255,.25);
+  color: #fff;
+}
+.service-card.hit:hover .svc-arrow {
+  background: rgba(255,255,255,.4);
+}
+.hit-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  letter-spacing: .04em;
+}
+.service-card.hit .svc-placeholder {
+  background: rgba(255,255,255,.1);
+}
+.service-card.hit .book-badge {
+  background: rgba(255,255,255,.3);
+  color: #fff;
+}
+
+/* ═══ REVIEWS ═══ */
+#reviews {
+  padding: 100px 5%;
+  background: var(--white);
+}
+.reviews-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+.reviews-track::-webkit-scrollbar { height: 4px; }
+.reviews-track::-webkit-scrollbar-track { background: var(--lavender); border-radius: 4px; }
+.reviews-track::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+.review-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 28px 24px;
+  border: 1px solid var(--lavender);
+  transition: transform .3s, box-shadow .3s;
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(42,172,226,.12);
+}
+.review-stars {
+  color: #f6a623;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.review-text {
+  font-size: .9rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.review-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--pink-mid));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.review-name {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.review-date {
+  font-size: .78rem;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+/* ═══ FAQ ═══ */
+#faq {
+  padding: 100px 5%;
+  background: var(--cream);
+}
+.faq-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.faq-item {
+  background: var(--white);
+  border-radius: 16px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s;
+}
+.faq-item.open {
+  border-color: var(--pink-mid);
+  box-shadow: 0 8px 32px rgba(42,172,226,.12);
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: .97rem;
+  font-weight: 600;
+  color: var(--text);
+  min-height: 60px;
+  gap: 16px;
+}
+.faq-toggle {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--lavender);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 300;
+  transition: background .3s, color .3s, transform .3s;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-toggle {
+  background: var(--rose);
+  color: #fff;
+  transform: rotate(45deg);
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .3s ease;
+  padding: 0 22px;
+}
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding: 0 22px 20px;
+}
+.faq-a p {
+  font-size: .9rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.faq-cta {
+  text-align: center;
+  margin-top: 48px;
+}
+.faq-cta p {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: #0a0a0a;
+  color: rgba(255,255,255,.7);
+  padding: 80px 5% 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.footer-top-row {
+  margin-bottom: 36px;
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: stretch;
+}
+.footer-right { min-width: 0; display: flex; flex-direction: column; }
+.footer-form-card { flex: 1; display: flex; flex-direction: column; }
+.footer-form { flex: 1; display: flex; flex-direction: column; }
+.footer-form .ff-btn { margin-top: auto; }
+/* LEFT COLUMN */
+.footer-left { display: flex; flex-direction: column; }
+.footer-contacts { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.footer-tag {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 16px;
+}
+.footer-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  letter-spacing: -.03em;
+}
+.footer-desc {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 0;
+  max-width: 520px;
+}
+.footer-contacts { display: flex; flex-direction: column; gap: 12px; }
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  text-decoration: none;
+  color: rgba(255,255,255,.85);
+  transition: background .25s, border-color .25s, transform .22s;
+}
+.footer-contact:hover {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.18);
+  transform: translateX(5px);
+  color: #fff;
+}
+.contact-icon {
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.09);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+.contact-icon svg { display: block; }
+.contact-text { display: flex; flex-direction: column; gap: 2px; }
+.contact-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.38);
+}
+.contact-value {
+  font-size: .9rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* RIGHT COLUMN — inline form card */
+.footer-right {}
+.footer-form-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 24px;
+  padding: 36px 32px;
+}
+.footer-form-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+.footer-form-sub {
+  font-size: .85rem;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 28px;
+}
+.footer-form .ff-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 7px;
+  letter-spacing: .04em;
+}
+.footer-form .ff-input {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: #fff;
+  font-size: .9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  box-sizing: border-box;
+  margin-bottom: 18px;
+}
+.footer-form .ff-input::placeholder { color: rgba(255,255,255,.25); }
+.footer-form .ff-input:focus {
+  border-color: var(--rose);
+  background: rgba(255,255,255,.10);
+}
+.footer-form .ff-input:last-of-type { margin-bottom: 24px; }
+.footer-form .ff-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.footer-form .ff-btn:hover { opacity: .88; transform: translateY(-2px); }
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 0;
+  font-size: .8rem;
+  color: rgba(255,255,255,.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-logo-wrap {
+  display: flex; align-items: center; gap: 10px;
+}
+/* legacy – kept for old references */
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--tr), transform .2s;
+  text-decoration: none;
+  color: inherit;
+}
+.social-btn:hover { background: var(--rose); transform: translateY(-3px); }
+
+/* ═══ POPUP ═══ */
+#popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,42,53,.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  overflow-y: auto;
+}
+#popup-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+#popup {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(30px) scale(.96);
+  transition: transform .35s ease;
+  box-shadow: 0 32px 80px rgba(26,42,53,.2);
+  flex-shrink: 0;
+}
+#popup-overlay.show #popup {
+  transform: translateY(0) scale(1);
+}
+#popup-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  background: var(--lavender);
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, color .2s;
+}
+#popup-close:hover { background: var(--rose); color: #fff; }
+#popup h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -.02em;
+}
+#popup-subtitle {
+  font-size: .88rem;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+#popup-service-badge {
+  display: none;
+  background: var(--lavender);
+  color: var(--rose);
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+#popup-service-badge.show { display: inline-block; }
+
+.popup-form { display: flex; flex-direction: column; gap: 14px; }
+.popup-datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.popup-datetime input {
+  position: relative;
+}
+/* Плейсхолдер-лейбл над полем */
+.popup-dt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.popup-dt-label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  letter-spacing: .04em;
+  padding-left: 4px;
+}
+.popup-form input,
+.popup-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--lavender);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .92rem;
+  color: var(--text);
+  background: var(--cream);
+  transition: border-color .25s;
+  outline: none;
+  min-height: 48px;
+}
+.popup-form input:focus,
+.popup-form textarea:focus { border-color: var(--rose); }
+.popup-form textarea { resize: vertical; min-height: 90px; }
+.btn-submit {
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background .25s, transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 20px rgba(42,172,226,.4);
+  min-height: 52px;
+}
+.btn-submit:hover {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(42,172,226,.5);
+}
+#f-service { display: none; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 960px) {
+  #hero {
+    grid-template-columns: 1fr;
+    padding-top: 80px;
+    min-height: calc(100dvh + 70px);
+  }
+  .hero-left { padding: 20px 0 32px; order: 1; }
+  .hero-right { order: -1; padding-top: 90px; padding-bottom: 8px; }
+  .hero-bullets { grid-template-columns: 1fr 1fr; }
+  .hero-bullet:last-child { grid-column: unset; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-cols { gap: 40px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .btn-book-nav { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-img-wrap { min-height: 260px !important; }
+  .about-img-placeholder { min-height: 260px !important; }
+  .services-grid { grid-template-columns: 1fr; }
+
+  /* Hero mobile */
+  #hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 5% 36px;
+    min-height: calc(100dvh + 70px);
+    margin-bottom: 0;
+  }
+  .hero-right {
+    order: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 76px;
+  }
+  .hero-left {
+    order: 1;
+    padding: 0;
+    margin-top: 0;
+  }
+  .hero-left h1 { font-size: 1.7rem; margin-bottom: 10px; }
+  .hero-utp { font-size: .88rem; margin-bottom: 18px; line-height: 1.5; }
+  .hero-badge { margin-bottom: 10px; font-size: .75rem; }
+
+  /* Bullets — 1 колонка, горизонтальний рядок */
+  .hero-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .hero-bullet {
+    padding: 9px 14px;
+    border-radius: 12px;
+    gap: 10px;
+    align-items: center;
+  }
+  .hero-bullet:last-child { grid-column: unset; display: none; }
+  .bullet-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .bullet-text {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bullet-text strong { font-size: .82rem; white-space: nowrap; }
+  .bullet-text span { font-size: .78rem; opacity: .8; }
+
+  /* Кнопки — в колонку */
+  .hero-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-primary, .btn-outline {
+    width: 100%;
+    text-align: center;
+    padding: 15px 12px;
+    font-size: .95rem;
+  }
+}
+@media (max-width: 480px) {
+  .hero-btns { grid-template-columns: 1fr; }
+  .btn-primary, .btn-outline { font-size: .9rem; }
+  .footer-cols { grid-template-columns: 1fr; gap: 28px; }
+  .footer-form-card { padding: 24px 18px; }
+  #popup { padding: 24px 16px; }
+  /* Popup datetime */
+  .popup-form input[type="datetime-local"] {
+    font-size: .8rem;
+    padding: 12px 10px;
+  }
+}
+
+/* Popup datetime overflow fix — всі екрани */
+.popup-form input[type="datetime-local"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: .85rem;
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ CURSOR ═══ -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══ PARTICLES ═══ -->
+<div id="particles-container"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar" class="at-top">
+  <div class="nav-logo">
+    <img src="logo.png" alt="London Home Crystal Service" class="nav-logo-img" id="nav-logo-img">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about" data-uk="Про нас" data-en="About">About</a></li>
+    <li><a href="#services" data-uk="Послуги" data-en="Services">Services</a></li>
+    <li><a href="#reviews" data-uk="Відгуки" data-en="Reviews">Reviews</a></li>
+    <li><a href="#faq" data-uk="FAQ" data-en="FAQ">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('uk')">UA</button>
+    </div>
+    <button class="btn-book-nav" onclick="openPopup()" data-uk="Записатись" data-en="Book Now">Book Now</button>
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMenu()" data-uk="Про нас" data-en="About">About</a>
+  <a href="#services" onclick="closeMenu()" data-uk="Послуги" data-en="Services">Services</a>
+  <a href="#reviews" onclick="closeMenu()" data-uk="Відгуки" data-en="Reviews">Reviews</a>
+  <a href="#faq" onclick="closeMenu()" data-uk="FAQ" data-en="FAQ">FAQ</a>
+  <button class="btn-book-nav" onclick="openPopup(); closeMenu();" data-uk="Записатись на прибирання" data-en="Book a Cleaning">Book a Cleaning</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div id="hero-bg-fallback"></div>
+  <div id="hero-bg"></div>
+  <div id="hero-overlay"></div>
+
+  <div class="hero-left reveal">
+    <div class="hero-badge" data-uk="✨ Клінінг Лондон" data-en="✨ Cleaning London">✨ Cleaning London</div>
+    <h1 data-uk="Кришталева чистота — <em>без зусиль</em> з вашого боку" data-en="Crystal clean — <em>effortlessly</em> delivered to you">Crystal clean — <em>effortlessly</em> delivered to you</h1>
+    <p class="hero-utp" data-uk="Ми прибираємо так, щоб ви могли займатись тим, що важливо. Професійний клінінг будинків, квартир та офісів у Лондоні." data-en="We clean so you can focus on what truly matters. Professional home, apartment and office cleaning across London, delivered with a spirit of care.">We clean so you can focus on what truly matters. Professional home, apartment and office cleaning across London, delivered with a spirit of care.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openPopup()" data-uk="Замовити прибирання" data-en="Book a Cleaning">Book a Cleaning</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" data-uk="Дізнатися більше" data-en="Learn More">Learn More</button>
+    </div>
+  </div>
+
+  <div class="hero-right reveal">
+    <div class="hero-bullets">
+      <div class="hero-bullet">
+        <div class="bullet-icon">⚡</div>
+        <div class="bullet-text">
+          <strong data-uk="Швидко" data-en="Fast & Reliable">Fast & Reliable</strong>
+          <span data-uk="Прибираємо за 2–4 години" data-en="Done in 2–4 hours">Done in 2–4 hours</span>
+        </div>
+      </div>
+      <div class="hero-bullet">
+        <div class="bullet-icon">🌿</div>
+        <div class="bullet-text">
+          <strong data-uk="Еко-засоби" data-en="Eco Products">Eco Products</strong>
+          <span data-uk="Безпечно для дітей і тварин" data-en="Safe for kids & pets">Safe for kids & pets</span>
+        </div>
+      </div>
+      <div class="hero-bullet">
+        <div class="bullet-icon">✅</div>
+        <div class="bullet-text">
+          <strong data-uk="Гарантія якості" data-en="Satisfaction Guarantee">Satisfaction Guarantee</strong>
+          <span data-uk="Повернемось безкоштовно" data-en="Free re-clean if needed">Free re-clean if needed</span>
+        </div>
+      </div>
+      <div class="hero-bullet">
+        <div class="bullet-icon">📅</div>
+        <div class="bullet-text">
+          <strong data-uk="Гнучкий графік" data-en="Flexible Schedule">Flexible Schedule</strong>
+          <span data-uk="Працюємо 7 днів на тиждень" data-en="7 days a week">7 days a week</span>
+        </div>
+      </div>
+      <div class="hero-bullet">
+        <div class="bullet-icon">💎</div>
+        <div class="bullet-text">
+          <strong data-uk="Досвідчена команда" data-en="Expert Team">Expert Team</strong>
+          <span data-uk="Понад 500 виконаних замовлень" data-en="500+ happy clients">500+ happy clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="about.jpg" alt="London Home Crystal Service team" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="about-img-placeholder" style="display:none">🧹</div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag" data-uk="Про компанію" data-en="About Us">About Us</div>
+      <h2 class="section-title" data-uk="Чистота — наша <em>пристрасть</em>, ваш комфорт — наш пріоритет" data-en="Cleaning is our <em>passion</em>, your comfort is our priority">Cleaning is our <em>passion</em>, your comfort is our priority</h2>
+      <p class="about-text" data-uk="London Home Crystal Service — професійна клінінгова компанія у Східному Лондоні. Наша команда з досвідом і душею надає послуги прибирання будинків та офісів, генеральне та глибоке очищення, прибирання при виїзді, прасування, догляд за садом та чищення килимів. Ми дотримуємось найвищих стандартів і завжди перевершуємо очікування клієнтів." data-en="London Home Crystal Service is a professional cleaning company based in East London, run by a team with years of experience and a spirit of care. We provide comprehensive home and office cleaning, deep cleaning, end of tenancy, ironing, garden maintenance and carpet cleaning for both residential and commercial properties. We are committed to the highest standards and exceeding every client's expectations.">London Home Crystal Service is a professional cleaning company based in East London, run by a team with years of experience and a spirit of care. We provide comprehensive home and office cleaning, deep cleaning, end of tenancy, ironing, garden maintenance and carpet cleaning for both residential and commercial properties. We are committed to the highest standards and exceeding every client's expectations.</p>
+      <ul class="about-perks">
+        <li class="about-perk">
+          <div class="perk-check">✓</div>
+          <span data-uk="Понад 500 задоволених клієнтів у Лондоні" data-en="500+ satisfied clients across London">500+ satisfied clients across London</span>
+        </li>
+        <li class="about-perk">
+          <div class="perk-check">✓</div>
+          <span data-uk="Еко-сертифіковані безпечні засоби" data-en="Eco-certified, family-safe products">Eco-certified, family-safe products</span>
+        </li>
+        <li class="about-perk">
+          <div class="perk-check">✓</div>
+          <span data-uk="Безкоштовне повторне прибирання при незадоволенні" data-en="Free re-clean if not fully satisfied">Free re-clean if not fully satisfied</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-tag" data-uk="Наші послуги" data-en="Our Services">Our Services</div>
+    <h2 class="section-title" data-uk="Все для <em>кришталевої чистоти</em> вашого дому" data-en="Everything for <em>crystal clean</em> results">Everything for <em>crystal clean</em> results</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal" onclick="openServicePopup('Home & Office Cleaning', '£40–£80 / hour')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service1.jpg" alt="Home & Office Cleaning" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:linear-gradient(135deg,#e0f4fd,#b8e4f9);display:none">🏠</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">01</div>
+        <div class="svc-name" data-uk="Прибирання будинку та офісу" data-en="Home & Office Cleaning">Home & Office Cleaning</div>
+        <div class="svc-desc" data-uk="Комплексне прибирання: пилосос, миття підлог, санвузол, кухня, загальне прибирання. Залишаємо будинок бездоганним." data-en="Comprehensive cleaning for homes and offices — dusting, vacuuming, mopping, bathroom sanitisation, kitchen deep cleaning and general tidying.">Comprehensive cleaning for homes and offices — dusting, vacuuming, mopping, bathroom sanitisation, kitchen deep cleaning and general tidying.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="£16–£20 (дім) / £18–£25 (офіс)" data-en="£16–£20 (home) / £18–£25 (office)">£16–£20 (home) / £18–£25 (office)</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card reveal" onclick="openServicePopup('Deep Cleaning', '£40–£80 / hour')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service2.jpg" alt="Deep Cleaning" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:linear-gradient(135deg,#e0f4fd,#b8e4f9);display:none">✨</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">02</div>
+        <div class="svc-name" data-uk="Генеральне прибирання" data-en="Deep Cleaning">Deep Cleaning</div>
+        <div class="svc-desc" data-uk="Інтенсивне прибирання зон, які зазвичай пропускають. Техніка, шафи, відкладений жир, вапняний наліт, плінтуси, світильники — все до блиску." data-en="Intensive cleaning reaching areas often missed in routine cleans — behind appliances, inside cabinets, bathroom descaling, kitchen degreasing, baseboards and built-up grime removal.">Intensive cleaning reaching areas often missed in routine cleans — behind appliances, inside cabinets, bathroom descaling, kitchen degreasing, baseboards and built-up grime removal.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="£20–£30 / год." data-en="£20–£30 / hour">£20–£30 / hour</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card reveal" onclick="openServicePopup('End of Tenancy Cleaning', 'from £190 / studio')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service3.jpg" alt="End of Tenancy Cleaning" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:linear-gradient(135deg,#e0f4fd,#b8e4f9);display:none">🏗️</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">03</div>
+        <div class="svc-name" data-uk="Прибирання при виїзді" data-en="End of Tenancy Cleaning">End of Tenancy Cleaning</div>
+        <div class="svc-desc" data-uk="Спеціалізований сервіс для повернення депозиту. Від чищення духовки до підвіконь — все за стандартами орендодавців та агентств." data-en="Specialised service to help tenants recover their full deposit — oven cleaning, window tracks, bathroom descaling and everything landlords and letting agencies require.">Specialised service to help tenants recover their full deposit — oven cleaning, window tracks, bathroom descaling and everything landlords and letting agencies require.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="£20–£30 / год." data-en="£20–£30 / hour">£20–£30 / hour</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card reveal" onclick="openServicePopup('Window Cleaning', 'Contact for quote')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service4.jpg" alt="Window Cleaning" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:linear-gradient(135deg,#e0f4fd,#b8e4f9);display:none">🪟</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">04</div>
+        <div class="svc-name" data-uk="Миття вікон" data-en="Professional Window Cleaning">Professional Window Cleaning</div>
+        <div class="svc-desc" data-uk="Зовнішнє миття вікон для комерційних будівель і будинків. Спеціальне обладнання, без розводів, максимум денного світла." data-en="Specialised exterior window cleaning for commercial and residential properties. Professional equipment for any height — streak-free results that enhance kerb appeal and maximise natural light.">Specialised exterior window cleaning for commercial and residential properties. Professional equipment for any height — streak-free results that enhance kerb appeal and maximise natural light.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="Ціна за запитом" data-en="Contact for quote">Contact for quote</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card reveal" onclick="openServicePopup('Carpet Cleaning', 'Contact for quote')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service5.jpg" alt="Carpet Cleaning" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:linear-gradient(135deg,#e0f4fd,#b8e4f9);display:none">🪣</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">05</div>
+        <div class="svc-name" data-uk="Чищення килимів" data-en="Carpet Cleaning">Carpet Cleaning</div>
+        <div class="svc-desc" data-uk="Глибоке видалення бруду, алергенів і плям промисловим обладнанням. Відновлюємо вигляд килима і покращуємо якість повітря в приміщенні." data-en="Deep treatment using industrial-grade equipment — removes embedded dirt, allergens and stains, extends carpet life and improves indoor air quality.">Deep treatment using industrial-grade equipment — removes embedded dirt, allergens and stains, extends carpet life and improves indoor air quality.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="Ціна за запитом" data-en="Contact for quote">Contact for quote</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card hit reveal" onclick="openServicePopup('Crystal Package: Full Home Clean', 'from £150')">
+      <div class="book-badge" data-uk="📋 Замовити" data-en="📋 Book">📋 Book</div>
+      <div class="service-img-wrap">
+        <img src="service6.jpg" alt="Crystal Package" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="svc-placeholder" style="background:rgba(255,255,255,.12);display:none">⭐</div>
+      </div>
+      <div class="service-body">
+        <div class="svc-num">06</div>
+        <div class="hit-badge" data-uk="⭐ Найпопулярніше" data-en="⭐ Most Popular">⭐ Most Popular</div>
+        <div class="svc-name" data-uk="Кришталевий пакет: Повний догляд" data-en="Crystal Package: Complete Home Care">Crystal Package: Complete Home Care</div>
+        <div class="svc-desc" data-uk="Глибоке прибирання + вікна + килими + прасування + сад — все в одному візиті. Найвигідніше комплексне рішення для дому." data-en="Deep clean + windows + carpet + ironing + garden tidy — all in one visit. The best-value complete home care solution, tailored to your needs.">Deep clean + windows + carpet + ironing + garden tidy — all in one visit. The best-value complete home care solution, tailored to your needs.</div>
+        <div class="svc-footer">
+          <div class="svc-price" data-uk="від £50 / год." data-en="from £50 / hour">from £50 / hour</div>
+          <div class="svc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-tag" data-uk="Відгуки клієнтів" data-en="Client Reviews">Client Reviews</div>
+    <h2 class="section-title" data-uk="Що кажуть наші <em>клієнти</em>" data-en="What our <em>clients</em> say">What our <em>clients</em> say</h2>
+  </div>
+  <div class="reviews-track">
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Замовляла прибирання при виїзді в Іслінгтоні. Команда зробила неймовірну роботу — я отримала повний депозит назад без жодних питань від агентства!»" data-en="«Booked an end of tenancy clean for my flat in Islington. The team did an incredible job — I got my full deposit back with no issues from the agency whatsoever!»">«Booked an end of tenancy clean for my flat in Islington. The team did an incredible job — I got my full deposit back with no issues from the agency whatsoever!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sarah Thompson</div>
+          <div class="review-date">12.03.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Ми використовуємо їхній офісний клінінг щотижня в Камден Тауні. Пунктуальні, ретельні, завжди ввічливі. За шість місяців — жодного разу не підвели.»" data-en="«We use them weekly for our office in Camden Town. Punctual, thorough and always polite. Six months in and they have never once let us down — highly recommend!»">«We use them weekly for our office in Camden Town. Punctual, thorough and always polite. Six months in and they have never once let us down — highly recommend!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">James Hartley</div>
+          <div class="review-date">28.02.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Замовила кришталевий пакет для свого будинку в Хакні. Вікна блищать, килими як нові, і навіть прасування зробили ідеально. Неймовірне співвідношення ціни і якості!»" data-en="«Booked the Crystal Package for my house in Hackney. Windows sparkle, carpets look brand new and the ironing was done to perfection. Incredible value for money!»">«Booked the Crystal Package for my house in Hackney. Windows sparkle, carpets look brand new and the ironing was done to perfection. Incredible value for money!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">E</div>
+        <div>
+          <div class="review-name">Emily Carter</div>
+          <div class="review-date">14.01.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Замовив генеральне прибирання перед тим, як батьки приїхали з візитом. Все виглядало краще, ніж коли я тільки в'їхав! Команда дуже уважна до деталей.»" data-en="«Had a deep clean done before my parents visited from Edinburgh. The flat looked better than when I first moved in! The team are incredibly detail-oriented.»">«Had a deep clean done before my parents visited from Edinburgh. The flat looked better than when I first moved in! The team are incredibly detail-oriented.»</p>
+      <div class="review-footer">
+        <div class="review-avatar">O</div>
+        <div>
+          <div class="review-name">Oliver Bennett</div>
+          <div class="review-date">05.04.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Нарешті знайшла надійний клінінг у Шордіч! Використовую їхній регулярний сервіс вже 4 місяці. Приходять вчасно, ніколи не скасовують, завжди залишаю дім в ідеальному стані.»" data-en="«Finally found a reliable cleaner in Shoreditch! Been using their regular service for 4 months now — always on time, never cancelled, and my flat is always left immaculate.»">«Finally found a reliable cleaner in Shoreditch! Been using their regular service for 4 months now — always on time, never cancelled, and my flat is always left immaculate.»</p>
+      <div class="review-footer">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Priya Sharma</div>
+          <div class="review-date">19.03.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Я дуже прискіплива до чистоти, але ці хлопці перевершили всі очікування. Чищення килимів в моєму вікторіанському будинку в Брікстоні — результат приголомшливий!»" data-en="«I am very particular about cleanliness but these guys exceeded all expectations. The carpet cleaning in my Victorian terrace in Brixton — the results were absolutely stunning!»">«I am very particular about cleanliness but these guys exceeded all expectations. The carpet cleaning in my Victorian terrace in Brixton — the results were absolutely stunning!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Charlotte Webb</div>
+          <div class="review-date">07.02.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Скористався миттям вікон для мого ресторану в Ковент-Гарден. Прозоро, без розводів, і зробили це швидше, ніж я очікував. Точно скористаюсь знову!»" data-en="«Used their window cleaning for my restaurant in Covent Garden. Crystal clear with zero streaks, and they finished faster than I expected. Will absolutely use them again!»">«Used their window cleaning for my restaurant in Covent Garden. Crystal clear with zero streaks, and they finished faster than I expected. Will absolutely use them again!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Marcus Powell</div>
+          <div class="review-date">22.04.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-uk="«Після ремонту на кухні я була в жаху від будівельного пилу. London Home Crystal Service очистила все за один день. Тепер це єдина компанія, якій я довіряю!»" data-en="«After kitchen renovations I was horrified by the construction dust everywhere. London Home Crystal Service cleared everything in one day. They are the only cleaners I will ever trust now!»">«After kitchen renovations I was horrified by the construction dust everywhere. London Home Crystal Service cleared everything in one day. They are the only cleaners I will ever trust now!»</p>
+      <div class="review-footer">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rachel Donovan</div>
+          <div class="review-date">01.05.2025</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="faq-header reveal">
+    <div class="section-tag" data-uk="Питання та відповіді" data-en="FAQ">FAQ</div>
+    <h2 class="section-title" data-uk="Відповіді на <em>часті питання</em>" data-en="Answers to <em>common questions</em>">Answers to <em>common questions</em></h2>
+  </div>
+  <div class="faq-list">
+
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-uk="Скільки часу займає прибирання квартири?" data-en="How long does a typical cleaning take?">How long does a typical cleaning take?</span>
+        <div class="faq-toggle">+</div>
+      </button>
+      <div class="faq-a">
+        <p data-uk="Час залежить від площі та типу прибирання. Стандартне прибирання квартири займає 2–3 години, генеральне — 4–6 годин. Точний час погоджується при бронюванні." data-en="It depends on the size and type of clean. A regular clean for a 2-bedroom flat typically takes 2–3 hours; a deep clean takes 4–6 hours. We always agree the exact timing when you book.">It depends on the size and type of clean. A regular clean for a 2-bedroom flat typically takes 2–3 hours; a deep clean takes 4–6 hours. We always agree the exact timing when you book.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-uk="Чи безпечні ваші засоби для дітей і домашніх тварин?" data-en="Are your products safe for children and pets?">Are your products safe for children and pets?</span>
+        <div class="faq-toggle">+</div>
+      </button>
+      <div class="faq-a">
+        <p data-uk="Так! Ми використовуємо лише еко-сертифіковані засоби без хлору та агресивної хімії. Ефективні проти бруду та абсолютно безпечні для вашої родини та улюбленців." data-en="Absolutely! We use only eco-certified, chlorine-free products that are tough on dirt but completely safe for children, pets and allergy sufferers. Your family's wellbeing is our priority.">Absolutely! We use only eco-certified, chlorine-free products that are tough on dirt but completely safe for children, pets and allergy sufferers. Your family's wellbeing is our priority.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-uk="Що якщо я незадоволений результатом?" data-en="What if I'm not happy with the result?">What if I'm not happy with the result?</span>
+        <div class="faq-toggle">+</div>
+      </button>
+      <div class="faq-a">
+        <p data-uk="Ваш комфорт — наш пріоритет. Якщо ви незадоволені, ми повернемось і зробимо повторне прибирання безкоштовно протягом 24 годин. Без зайвих питань." data-en="Your satisfaction is everything to us. If you are not fully happy, we will return and re-clean the relevant areas at no extra charge within 24 hours. No arguments, no hassle — just results.">Your satisfaction is everything to us. If you are not fully happy, we will return and re-clean the relevant areas at no extra charge within 24 hours. No arguments, no hassle — just results.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-uk="Як швидко ви зможете приїхати?" data-en="How quickly can you come?">How quickly can you come?</span>
+        <div class="faq-toggle">+</div>
+      </button>
+      <div class="faq-a">
+        <p data-uk="У більшості випадків ми можемо приїхати того ж або наступного дня. Просто зателефонуйте або залиште заявку — ми погодимо зручний час якнайшвидше." data-en="In most cases we can come the same day or next day across London. Simply call or leave a request on the website and we will agree a convenient time as soon as possible.">In most cases we can come the same day or next day across London. Simply call or leave a request on the website and we will agree a convenient time as soon as possible.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="faq-cta reveal">
+    <p data-uk="Залишились питання? Ми завжди готові допомогти!" data-en="Still have questions? We're always happy to help!">Still have questions? We're always happy to help!</p>
+    <button class="btn-primary" onclick="openPopup()" data-uk="Замовити консультацію" data-en="Get a Free Quote">Get a Free Quote</button>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+
+    <!-- TOP ROW: heading + desc -->
+    <div class="footer-top-row">
+      <p class="footer-tag" data-uk="КОНТАКТИ" data-en="CONTACTS">CONTACTS</p>
+      <h2 class="footer-heading" data-uk="Зв'яжіться з нами" data-en="Get in touch">Get in touch</h2>
+      <p class="footer-desc" data-uk="Напишіть нам у Telegram або WhatsApp — відповідаємо зазвичай протягом кількох годин. Готові обговорити ваше замовлення безкоштовно." data-en="Message us on Telegram or WhatsApp — we usually reply within a few hours. Happy to discuss your booking for free.">Message us on Telegram or WhatsApp — we usually reply within a few hours. Happy to discuss your booking for free.</p>
+    </div>
+
+    <!-- TWO COLUMNS: contacts | form -->
+    <div class="footer-cols">
+
+      <!-- LEFT: contact cards -->
+      <div class="footer-left">
+        <div class="footer-contacts">
+
+        <a href="tel:+447949056654" class="footer-contact">
+          <span class="contact-icon">📞</span>
+          <span class="contact-text">
+            <span class="contact-label" data-uk="Телефон / WhatsApp" data-en="Phone / WhatsApp">Phone / WhatsApp</span>
+            <span class="contact-value">+44 794 905 6654</span>
+          </span>
+        </a>
+
+        <a href="https://t.me/londonhomecrystalservice" target="_blank" rel="noopener" class="footer-contact">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.02 9.532c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.883.689z"/></svg>
+          </span>
+          <span class="contact-text">
+            <span class="contact-label">Telegram</span>
+            <span class="contact-value">@londonhomecrystalservice</span>
+          </span>
+        </a>
+
+        <a href="https://api.whatsapp.com/send/?phone=%2B447949056654&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="footer-contact">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.52 14.27c-.23.63-1.35 1.22-1.86 1.26-.51.04-1 .19-3.38-.71-2.84-1.08-4.66-3.97-4.8-4.15-.14-.18-1.15-1.53-1.15-2.93s.73-2.07.99-2.35c.26-.28.57-.35.76-.35.19 0 .38.01.54.01.18.01.41-.07.64.49.23.57.79 1.93.86 2.07.07.14.12.3.02.48-.1.18-.15.3-.3.46-.15.16-.31.36-.44.48-.15.14-.3.3-.13.58.17.28.75 1.23 1.61 2 1.1.99 2.03 1.3 2.32 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.38-.24.64-.14.26.1 1.63.77 1.91.91.28.14.46.21.53.33.07.12.07.68-.16 1.31z"/></svg>
+          </span>
+          <span class="contact-text">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">+44 794 905 6654</span>
+          </span>
+        </a>
+
+        <a href="https://www.facebook.com/CrysralCWC" target="_blank" rel="noopener" class="footer-contact">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          </span>
+          <span class="contact-text">
+            <span class="contact-label">Facebook</span>
+            <span class="contact-value">London Home Crystal Service</span>
+          </span>
+        </a>
+
+        <div class="footer-contact">
+          <span class="contact-icon">📍</span>
+          <span class="contact-text">
+            <span class="contact-label" data-uk="Адреса" data-en="Address">Address</span>
+            <span class="contact-value">KT5 9LW, London, UK</span>
+          </span>
+        </div>
+
+        </div><!-- /footer-contacts -->
+      </div><!-- /footer-left -->
+
+      <!-- RIGHT: form card -->
+      <div class="footer-right">
+      <div class="footer-form-card">
+        <div class="footer-form-title" data-uk="Залишити заявку" data-en="Book a Cleaning">Book a Cleaning</div>
+        <p class="footer-form-sub" data-uk="Заповніть форму — ми зв'яжемось найближчим часом" data-en="Fill in the form — we'll get back to you shortly">Fill in the form — we'll get back to you shortly</p>
+        <form class="footer-form" onsubmit="submitFooterForm(event)">
+          <label class="ff-label" data-uk="Ваше ім'я" data-en="Your name">Your name</label>
+          <input class="ff-input" type="text" name="name" placeholder="Jane / Ivan" required>
+          <label class="ff-label" data-uk="Телефон" data-en="Phone">Phone</label>
+          <input class="ff-input" type="tel" name="phone" placeholder="+44 000 000 0000" required>
+          <label class="ff-label" data-uk="Telegram (необов'язково)" data-en="Telegram (optional)">Telegram (optional)</label>
+          <input class="ff-input" type="text" name="telegram" placeholder="@username">
+          <button class="ff-btn" type="submit" data-uk="Надіслати →" data-en="Send →">Send →</button>
+        </form>
+      </div>
+      </div><!-- /footer-right -->
+
+    </div><!-- /footer-cols -->
+
+  </div>
+
+  <!-- bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-logo-wrap">
+      <img src="logo.png" alt="Logo" style="height:32px;width:auto;opacity:.7;">
+      <span>© <span id="year"></span> London Home Crystal Service</span>
+    </div>
+    <span data-uk="Всі права захищені" data-en="All rights reserved">All rights reserved</span>
+  </div>
+</footer>
+
+<!-- ═══ POPUP ═══ -->
+<div id="popup-overlay" onclick="handleOverlayClick(event)">
+  <div id="popup">
+    <button id="popup-close" onclick="closePopup()">✕</button>
+    <h3 data-uk="Замовити прибирання" data-en="Book a Cleaning">Book a Cleaning</h3>
+    <p id="popup-subtitle" data-uk="Заповніть форму — ми зв'яжемось найближчим часом" data-en="Fill in the form — we'll be in touch shortly">Fill in the form — we'll be in touch shortly</p>
+    <div id="popup-service-badge"></div>
+    <form class="popup-form" onsubmit="submitForm(event)">
+      <input type="hidden" id="f-service" name="service">
+      <input type="text" id="f-name" name="name" placeholder="Your name" required minlength="2">
+      <input type="tel" id="f-phone" name="phone" placeholder="+44 XXXX XXXXXX" required>
+      <div class="popup-datetime">
+        <div class="popup-dt-wrap">
+          <span class="popup-dt-label">📅 Preferred date</span>
+          <input type="date" id="f-date" name="date">
+        </div>
+        <div class="popup-dt-wrap">
+          <span class="popup-dt-label">🕐 Preferred time</span>
+          <input type="time" id="f-time" name="time">
+        </div>
+      </div>
+      <textarea id="f-comment" name="comment" placeholder="Additional notes (optional)" rows="3"></textarea>
+      <button type="submit" class="btn-submit" data-uk="Надіслати заявку" data-en="Send Request">Send Request</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ═══ CURSOR ═══ */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * .12;
+  ry += (my - ry) * .12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .service-card, .hero-bullet, .review-card').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ═══ PARTICLES ═══ */
+const pc = document.getElementById('particles-container');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = 40 + Math.random() * 80;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    animation-duration:${10 + Math.random() * 14}s;
+    animation-delay:${Math.random() * -24}s;
+  `;
+  pc.appendChild(p);
+}
+
+/* ═══ NAVBAR ═══ */
+const navbar = document.getElementById('navbar');
+function handleScroll() {
+  if (window.scrollY < 60) {
+    navbar.classList.add('at-top');
+  } else {
+    navbar.classList.remove('at-top');
+  }
+  /* Hero parallax */
+  const hero = document.getElementById('hero');
+  const heroBg = document.getElementById('hero-bg');
+  if (hero && heroBg) {
+    const rect = hero.getBoundingClientRect();
+    if (rect.bottom > 0) {
+      heroBg.style.transform = `translateY(${window.scrollY * .22}px)`;
+    }
+  }
+}
+window.addEventListener('scroll', handleScroll, { passive: true });
+handleScroll();
+
+/* ═══ HERO CURSOR PARALLAX ═══ */
+document.getElementById('hero').addEventListener('mousemove', e => {
+  const heroBg = document.getElementById('hero-bg');
+  const cx = (e.clientX / window.innerWidth) - .5;
+  const cy = (e.clientY / window.innerHeight) - .5;
+  heroBg.style.transform = `translateY(${window.scrollY * .22}px) translate(${cx * -16}px, ${cy * -16}px)`;
+});
+
+/* ═══ BURGER ═══ */
+function toggleMenu() {
+  const burger = document.getElementById('burger');
+  const menu   = document.getElementById('mobile-menu');
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ═══ FAQ ACCORDION ═══ */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ═══ POPUP ═══ */
+function openPopup() {
+  document.getElementById('popup-service-badge').className = '';
+  document.getElementById('f-service').value = '';
+  document.getElementById('popup-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function openServicePopup(name, price) {
+  const badge = document.getElementById('popup-service-badge');
+  badge.textContent = '🧹 ' + name + ' — ' + price;
+  badge.className = 'show';
+  document.getElementById('f-service').value = name;
+  document.getElementById('popup-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePopup() {
+  document.getElementById('popup-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('popup-overlay')) closePopup();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePopup();
+});
+
+function submitForm(e) {
+  e.preventDefault();
+  const service = document.getElementById('f-service').value;
+  const name    = document.getElementById('f-name').value;
+  const phone   = document.getElementById('f-phone').value;
+  const date    = [document.getElementById('f-date').value, document.getElementById('f-time').value].filter(Boolean).join(' ');
+  const comment = document.getElementById('f-comment').value;
+
+  // ─── Telegram Webhook (розкоментуй і вкажи токен та chat_id) ───
+  // fetch('https://api.telegram.org/bot{TOKEN}/sendMessage', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({
+  //     chat_id: '{CHAT_ID}',
+  //     text: `📋 Нова заявка!\n🧹 ${service || 'Не вказано'}\n👤 ${name}\n📞 ${phone}\n📅 ${date || 'Не вказано'}\n💬 ${comment || 'Без коментаря'}`
+  //   })
+  // });
+
+  alert('Дякуємо, ' + name + '! 😊\nМи зв\'яжемось з вами найближчим часом.');
+  e.target.reset();
+  closePopup();
+}
+
+/* ═══ LANGUAGE SWITCHER ═══ */
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'uk' ? 'uk' : 'en';
+
+  document.querySelectorAll('[data-uk]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) el.innerHTML = val;
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang || (lang === 'uk' && btn.textContent === 'UA'));
+  });
+
+  /* Update placeholders */
+  const nameInput = document.getElementById('f-name');
+  const commentInput = document.getElementById('f-comment');
+  if (nameInput) nameInput.placeholder = lang === 'uk' ? 'Ваше ім\'я' : 'Your name';
+  if (commentInput) commentInput.placeholder = lang === 'uk' ? 'Коментар (необов\'язково)' : 'Additional notes (optional)';
+  /* Update date/time labels */
+  document.querySelectorAll('.popup-dt-label').forEach((el, i) => {
+    if (i === 0) el.textContent = lang === 'uk' ? '📅 Бажана дата' : '📅 Preferred date';
+    if (i === 1) el.textContent = lang === 'uk' ? '🕐 Бажаний час' : '🕐 Preferred time';
+  });
+  /* Update phone placeholder */
+  const phoneInput = document.getElementById('f-phone');
+  if (phoneInput) phoneInput.placeholder = lang === 'uk' ? '+380 XX XXX XX XX' : '+44 XXXX XXXXXX';
+
+  /* Update submit button */
+  const submitBtn = document.querySelector('.btn-submit');
+  if (submitBtn) submitBtn.textContent = lang === 'uk' ? 'Надіслати заявку' : 'Send Request';
+}
+
+/* ═══ FOOTER CONTACT FORM ═══ */
+function submitFooterForm(e) {
+  e.preventDefault();
+  const name = e.target.name.value;
+  alert((currentLang === 'uk' ? 'Дякуємо, ' : 'Thank you, ') + name + '! 😊\n' +
+        (currentLang === 'uk' ? 'Ми зв\'яжемось з вами найближчим часом.' : 'We\'ll be in touch shortly.'));
+  e.target.reset();
+}
+
+/* ═══ FOOTER YEAR ═══ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ═══ DEFAULT LANGUAGE: EN ═══ */
+setLang('en');
+</script>
+</body>
+</html>
